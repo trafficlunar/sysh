@@ -7,11 +7,9 @@ import (
 	"charm.land/lipgloss/v2"
 )
 
-const padding = 2
-
 func (m model) View() tea.View {
-	width := max(m.width-padding*2, 0)
-	height := max(m.height-padding, 0)
+	width := min(m.width, 64)
+	height := max(m.height-2, 0)
 
 	// Footer
 	badge := lipgloss.NewStyle().
@@ -34,11 +32,12 @@ func (m model) View() tea.View {
 
 	// Main (list)
 	bodyHeight := height - lipgloss.Height(search) - lipgloss.Height(footer)
-	main := titledBox(m, "list", renderList(m, max(width-4, 0), bodyHeight), width, bodyHeight, 1)
+	main := titledBox(m, "servers", renderList(m, max(width-4, 0), bodyHeight), width, bodyHeight, 1)
 
 	layout := lipgloss.JoinVertical(lipgloss.Left, search, main, footer)
+	centered := lipgloss.PlaceHorizontal(m.width, lipgloss.Center, layout)
 
-	v := tea.NewView(lipgloss.NewStyle().Padding(padding/2, padding).Render(layout))
+	v := tea.NewView(lipgloss.NewStyle().Padding(1, 0).Render(centered))
 	v.AltScreen = true
 	return v
 }
