@@ -12,7 +12,7 @@ type model struct {
 	selected      int // 0 = search, 1 = list
 	search        textinput.Model
 	listIndex     int
-	servers       []string
+	servers       []Server
 }
 
 func New() model {
@@ -23,21 +23,19 @@ func New() model {
 
 	return model{
 		search:  ti,
-		servers: []string{"apple", "banana", "cherry", "date", "elderberry", "fig", "grape"},
+		servers: LoadConfig(),
 	}
 }
 
 // Filters the servers matching the current search query
 func (m model) filtered() []string {
 	q := strings.ToLower(strings.TrimSpace(m.search.Value()))
-	if q == "" {
-		return m.servers
-	}
 
 	var out []string
 	for _, s := range m.servers {
-		if strings.Contains(strings.ToLower(s), q) {
-			out = append(out, s)
+		// TODO: search all properties
+		if q == "" || strings.Contains(strings.ToLower(s.Name), q) {
+			out = append(out, s.Name)
 		}
 	}
 

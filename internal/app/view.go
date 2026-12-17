@@ -8,6 +8,7 @@ import (
 )
 
 func (m model) View() tea.View {
+	// TODO: show message if width is too small
 	width := min(m.width, 64)
 	height := max(m.height-2, 0)
 
@@ -71,7 +72,7 @@ func titledBox(m model, title string, content string, width int, height int, sel
 func renderList(m model, width int, height int) string {
 	items := m.filtered()
 	if len(items) == 0 {
-		return lipgloss.NewStyle().Faint(true).Render("no matches")
+		return lipgloss.NewStyle().Faint(true).Render("no servers found")
 	}
 
 	// scroll
@@ -85,16 +86,12 @@ func renderList(m model, width int, height int) string {
 	}
 
 	active := lipgloss.NewStyle().
-		Background(lipgloss.Blue).
+		Background(lipgloss.White).
 		Foreground(lipgloss.Black).
 		Bold(true).
 		Width(width)
 	unselectedActive := lipgloss.NewStyle().
-		Background(lipgloss.NoColor{}).
-		Foreground(lipgloss.Yellow).
-		Bold(true).
-		Underline(true).
-		Width(width)
+		Foreground(lipgloss.Yellow)
 
 	lines := make([]string, 0, end-start)
 	for i := start; i < end; i++ {
