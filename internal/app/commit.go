@@ -2,7 +2,7 @@ package app
 
 import "runtime/debug"
 
-func gitCommit() string {
+func GitCommit() string {
 	info, ok := debug.ReadBuildInfo()
 	if !ok {
 		return "unknown"

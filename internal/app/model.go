@@ -20,11 +20,16 @@ func New() model {
 	ti := textinput.New()
 	ti.Placeholder = "type here to search"
 	ti.Prompt = ""
-	ti.Focus()
+
+	s := ti.Styles()
+	s.Focused.Placeholder = s.Focused.Placeholder.UnsetForeground().Faint(true)
+	s.Blurred.Placeholder = s.Blurred.Placeholder.UnsetForeground().Faint(true)
+	ti.SetStyles(s)
 
 	return model{
-		search:  ti,
-		servers: LoadConfig(),
+		selected: 1,
+		search:   ti,
+		servers:  LoadConfig(),
 	}
 }
 
