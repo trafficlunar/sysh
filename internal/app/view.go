@@ -25,7 +25,7 @@ func (m model) View() tea.View {
 	left := lipgloss.NewStyle().
 		Width(width - lipgloss.Width(right)).
 		Foreground(lipgloss.BrightBlue).
-		Render("/: search · q: quit")
+		Render("/: search · ⏎: ssh · q: quit")
 	footer := lipgloss.JoinHorizontal(lipgloss.Top, left, right)
 
 	// Search
@@ -33,7 +33,7 @@ func (m model) View() tea.View {
 
 	// Main (list)
 	bodyHeight := height - lipgloss.Height(search) - lipgloss.Height(footer)
-	main := titledBox(m, "servers", renderList(m, max(width-4, 0), bodyHeight), width, bodyHeight, 1)
+	main := titledBox(m, "servers", renderList(m, max(width-4, 0), max(bodyHeight-2, 0)), width, bodyHeight, 1)
 
 	layout := lipgloss.JoinVertical(lipgloss.Left, search, main, footer)
 	centered := lipgloss.PlaceHorizontal(m.width, lipgloss.Center, layout)
@@ -76,6 +76,7 @@ func renderList(m model, width int, height int) string {
 	}
 
 	// scroll
+	// TODO: add scrollbar
 	start := 0
 	if height > 0 && m.listIndex >= height {
 		start = m.listIndex - height + 1

@@ -101,6 +101,17 @@ func (m model) Update(message tea.Msg) (tea.Model, tea.Cmd) {
 				m.moveListIndex(1)
 				return m, nil
 			}
+
+		case "home":
+			if m.selected != 0 {
+				m.listIndex = 0
+			}
+			return m, nil
+		case "end":
+			if m.selected != 0 { // TODO: this is meant to allow home and end in search but it doesn't work
+				m.listIndex = len(m.filtered()) - 1
+			}
+			return m, nil
 		}
 	}
 
