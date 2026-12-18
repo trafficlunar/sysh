@@ -1,6 +1,7 @@
 package app
 
 import (
+	"os/exec"
 	"strings"
 
 	"charm.land/bubbles/v2/textinput"
@@ -88,7 +89,26 @@ func (m model) Update(message tea.Msg) (tea.Model, tea.Cmd) {
 				m.selected = 1
 				return m, nil
 			}
-			// TODO
+
+			// SSH into selected server
+			server := m.servers[m.listIndex]
+			cmdName := "ssh"
+			args := []string{"ssh", server.Hostname, "-p", server.Port}
+
+			// Use kitty's ssh if installed
+			if _, err := exec.LookPath("kitty"); err == nil {
+				cmdName = "kitty"
+				args = append([]string{"+kitten"}, args...)
+			}
+			if !server.UsingPassword {
+				args = append(args, "-i", server.IdentityFile)
+			}
+
+			cmd := exec.Command(cmdName, args...)
+			tea.ClearScreen()
+			return m, tea.ExecProcess(cmd, func(err error) tea.Msg {
+				return err
+			})
 
 		case "up":
 			if m.selected == 1 {

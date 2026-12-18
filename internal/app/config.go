@@ -5,18 +5,18 @@ import (
 	"log/slog"
 	"os"
 	"path/filepath"
-	"strconv"
 	"strings"
 
 	"github.com/kevinburke/ssh_config"
 )
 
 type Server struct {
-	Name         string
-	Hostname     string
-	User         string
-	Port         uint16
-	IdentityFile string
+	Name          string
+	Hostname      string
+	User          string
+	Port          string // No point in using int
+	IdentityFile  string
+	UsingPassword bool
 }
 
 func LoadConfig() []Server {
@@ -53,7 +53,7 @@ func LoadConfig() []Server {
 
 			hostname, _ := config.Get(name, "HostName")
 			user, _ := config.Get(name, "User")
-			rawPort, _ := config.Get(name, "Port")
+			port, _ := config.Get(name, "Port")
 			identityFiles, _ := config.GetAll(name, "IdentityFile")
 
 			// TODO: support multiple? unsure
@@ -62,17 +62,16 @@ func LoadConfig() []Server {
 				identityFile = identityFiles[0]
 			}
 
-			var port = 22
-			port, err := strconv.Atoi(rawPort)
-			if err != nil {
-				slog.Warn("failed to convert port to int", slog.Any("err", err))
+			// Default port to 22 if missing
+			if port == "" {
+				port = "22"
 			}
 
 			server := Server{
 				Name:         name,
 				Hostname:     hostname,
 				User:         user,
-				Port:         uint16(port),
+				Port:         port,
 				IdentityFile: identityFile,
 			}
 
