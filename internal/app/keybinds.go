@@ -170,10 +170,51 @@ func (m *model) handleKeybindsAdd(key string) (tea.Cmd, bool) {
 		if m.typing() {
 			// TODO: go to next element
 		}
-		// TODO: buttons
+
+		if m.selected == nav.AddCancel {
+			m.setModal(nav.CancelModal)
+		}
+		return nil, true
 
 	case "home", "end":
 		// TODO
+		return nil, true
+	}
+
+	return nil, false
+}
+
+func (m *model) handleKeybindsModal(key string) (tea.Cmd, bool) {
+	switch key {
+	case "ctrl+c", "q":
+		return tea.Quit, true
+
+	case "esc":
+		m.setModal(0)
+		return nil, true
+
+	case "tab", "shift+tab", "left", "right":
+		d := 1
+		if key == "shift+tab" || key == "left" {
+			d = -1
+		}
+
+		m.selected = 998 + (m.selected+d+2)%2
+		return nil, true
+
+	case "enter":
+		if m.selected == nav.ModalYes {
+			switch m.modalIndex {
+			case nav.CancelModal:
+				m.setModal(0)
+				m.addForm.showing = false
+				m.selected = 1
+			case nav.DeletionModal:
+				// TODO
+			}
+		} else {
+			m.setModal(0)
+		}
 		return nil, true
 	}
 

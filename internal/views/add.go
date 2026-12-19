@@ -17,7 +17,7 @@ var (
 )
 
 func Add(s State) string {
-	f := footer(s, []string{
+	f := Footer(s, []string{
 		"esc", "cancel",
 		"q", "quit",
 	})
@@ -26,24 +26,16 @@ func Add(s State) string {
 	hostname := input(s, s.AddForm.Hostname, 20, "Hostname", nav.AddHostname)
 	inputs := lipgloss.JoinVertical(lipgloss.Left, name, hostname)
 
-	submit := button(s, "submit", nav.AddSubmit)
-	cancel := button(s, "cancel", nav.AddCancel)
+	submit := Button(s, "submit", nav.AddSubmit)
+	cancel := Button(s, "cancel", nav.AddCancel)
 	buttons := lipgloss.JoinHorizontal(lipgloss.Left, cancel, " ", submit)
 
 	main := lipgloss.JoinVertical(lipgloss.Left, inputs, buttons)
 
 	h := s.Height - lipgloss.Height(f)
-	box := titledBox(s, "add", main, s.Width, h, -1)
+	box := TitledBox(s, "add", main, s.Width, h, -1)
 
 	return lipgloss.JoinVertical(lipgloss.Left, box, f)
-}
-
-func button(s State, text string, selectIndex int) string {
-	bs := buttonStyle
-	if s.Selected == selectIndex {
-		bs = buttonStyle.Background(lipgloss.Yellow).Foreground(lipgloss.Black)
-	}
-	return bs.Render(text)
 }
 
 func input(s State, input textinput.Model, inputWidth int, label string, selectIndex int) string {

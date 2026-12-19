@@ -24,10 +24,12 @@ type State struct {
 }
 
 // Overlaps the title on top border
-func titledBox(s State, title string, content string, width int, height int, selectIndex int) string {
+func TitledBox(s State, title string, content string, width int, height int, selectIndex int) string {
 	highlighted := lipgloss.White
 	if s.Selected == selectIndex || selectIndex == -1 { // -1 = always highlighted
 		highlighted = lipgloss.Yellow
+	} else if selectIndex == -2 {
+		highlighted = lipgloss.Red
 	}
 
 	box := lipgloss.NewStyle().
@@ -49,7 +51,7 @@ func titledBox(s State, title string, content string, width int, height int, sel
 	).Render()
 }
 
-func footer(s State, keybinds []string) string {
+func Footer(s State, keybinds []string) string {
 	badge := lipgloss.NewStyle().
 		Background(lipgloss.Cyan).
 		Foreground(lipgloss.Black).
@@ -74,4 +76,12 @@ func footer(s State, keybinds []string) string {
 		Width(s.Width - lipgloss.Width(right)).
 		Render(keybindsText)
 	return lipgloss.JoinHorizontal(lipgloss.Top, left, right)
+}
+
+func Button(s State, text string, selectIndex int) string {
+	bs := buttonStyle
+	if s.Selected == selectIndex {
+		bs = buttonStyle.Background(lipgloss.Yellow).Foreground(lipgloss.Black)
+	}
+	return bs.Render(text)
 }

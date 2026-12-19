@@ -8,7 +8,7 @@ import (
 )
 
 func Main(s State) string {
-	f := footer(s, []string{
+	f := Footer(s, []string{
 		"/", "search",
 		"⏎", "ssh",
 		"a", "add",
@@ -16,10 +16,10 @@ func Main(s State) string {
 		"q", "quit",
 	})
 
-	search := titledBox(s, "search", s.Search.View(), s.Width, 3, nav.MainSearch)
+	search := TitledBox(s, "search", s.Search.View(), s.Width, 3, nav.MainSearch)
 
 	h := s.Height - lipgloss.Height(search) - lipgloss.Height(f)
-	main := titledBox(s, "servers", renderList(s, s.Width-4, h-2), s.Width, h, nav.MainList)
+	main := TitledBox(s, "servers", renderList(s, s.Width-4, h-2), s.Width, h, nav.MainList)
 
 	return lipgloss.JoinVertical(lipgloss.Left, search, main, f)
 }

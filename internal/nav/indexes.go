@@ -12,4 +12,11 @@ const (
 	AddCancel   = 2
 	AddSubmit   = 3
 	AddLength   = 4 // Number of elements
+
+	// modals
+	// 0 is reserved for no modal
+	DeletionModal = 1
+	CancelModal   = 2
+
+	ModalYes = 999
 )

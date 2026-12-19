@@ -16,11 +16,14 @@ type addForm struct {
 
 type model struct {
 	width, height int
-	selected      int // 0 = search, 1 = list
+	selected      int // See nav/indexes.go for what values mean
+	modalIndex    int // ^ Same here
 	search        textinput.Model
 	listIndex     int
 	servers       []Server
 	addForm       addForm
+
+	oldSelected int // For modals
 }
 
 func New() model {
@@ -86,7 +89,9 @@ func (m model) Update(message tea.Msg) (tea.Model, tea.Cmd) {
 	case tea.KeyPressMsg:
 		var handled bool
 
-		if m.addForm.showing {
+		if m.modalIndex != 0 {
+			cmd, handled = m.handleKeybindsModal(msg.String())
+		} else if m.addForm.showing {
 			cmd, handled = m.handleKeybindsAdd(msg.String())
 		} else {
 			cmd, handled = m.handleKeybindsMain(msg.String())
@@ -116,4 +121,16 @@ func (m model) Update(message tea.Msg) (tea.Model, tea.Cmd) {
 	}
 
 	return m, cmd
+}
+
+func (m *model) setModal(index int) {
+	m.modalIndex = index
+
+	// Remember where user was
+	if index == 0 {
+		m.selected = m.oldSelected
+	} else {
+		m.oldSelected = m.selected
+		m.selected = 998
+	}
 }
